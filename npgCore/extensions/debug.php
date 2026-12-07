@@ -79,6 +79,10 @@ class debug {
 
 	function __construct() {
 		if (OFFSET_PATH == 2) {
+			purgeOption('jQuery_v1');
+			setOptionDefault('jQuery_Migrate_theme', 0);
+			setOptionDefault('jQuery_Migrate_admin', 0);
+
 			if (TEST_RELEASE) {
 				//	then the options must match the version tags
 				$options = explode('-', NETPHOTOGRAPHICS_VERSION . '-');
@@ -124,9 +128,6 @@ class debug {
 			}
 
 			$version = debug::version(true);
-			setOptionDefault('jQuery_Migrate_theme', 0);
-			setOptionDefault('jQuery_Migrate_admin', 0);
-			setOptionDefault('jQuery_v1', 0);
 			setOptionDefault('markRelease_state', $version);
 		}
 	}
