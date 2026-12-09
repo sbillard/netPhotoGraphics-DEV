@@ -57,6 +57,7 @@ class ThemeOptions {
         setThemeOptionDefault('zpB_show_exif', true);
         setThemeOptionDefault('atelier_album_filter', true);
         setThemeOptionDefault('atelier_similar', true);
+        setThemeOptionDefault('atelier_story_more', false);
         setThemeOptionDefault('zpB_show_stats', false);
         setThemeOptionDefault('zpB_custom_menu', false);
 
@@ -162,6 +163,8 @@ class ThemeOptions {
                 'desc' => gettext('Chips with the tags of the images on the page that filter the album without reloading. Uses one extra database query per image; disable it for albums with very many images per page.')),
             gettext('Similar images') => array('order' => 13, 'key' => 'atelier_similar', 'type' => OPTION_TYPE_CHECKBOX,
                 'desc' => gettext('Show similar images (shared tags, otherwise the same album) below the image.')),
+                        gettext('"Read the story" link on all cards') => array('order' => 13.5, 'key' => 'atelier_story_more', 'type' => OPTION_TYPE_CHECKBOX,
+                'desc' => gettext('In the news list the small cards get the "Read the story" link too (the large first card always has it). Useful for a blog with longer articles.')),
             gettext('Use custom menu') => array('order' => 14, 'key' => 'zpB_custom_menu', 'type' => OPTION_TYPE_CHECKBOX,
                 'desc' => gettext('Use the "menu_manager" menu named "atelier" instead of the standard menu.')),
             gettext('Footer statistics') => array('order' => 15, 'key' => 'zpB_show_stats', 'type' => OPTION_TYPE_CHECKBOX,
