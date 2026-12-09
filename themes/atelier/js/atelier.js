@@ -76,9 +76,9 @@
             }
         });
 
-        /* failed login -> reopen the dialog */
+        /* failed login or a step of the password reset -> reopen the dialog */
         var login = document.getElementById('login-dialog');
-        if (login && login.querySelector('.alert, .errorbox') && typeof login.showModal === 'function') {
+        if (login && (login.querySelector('.alert, .errorbox') || /[?&]logon_step=/.test(window.location.search)) && typeof login.showModal === 'function') {
             login.showModal();
         }
 
