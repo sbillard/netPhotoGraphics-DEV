@@ -1,4 +1,4 @@
-Atelier 1.0 - blog and portfolio theme for netPhotoGraphics
+Atelier - blog and portfolio theme for netPhotoGraphics
 ===========================================================
 Author: Martin Kroul. Developed in collaboration with Claude (AI assistant by Anthropic).
 Built on the tested structure of the Nova theme and on the ideas of Zenpage. GPL v2 or later.
