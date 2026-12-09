@@ -1058,6 +1058,10 @@ function atelier_printHomePortfolio() {
 
 /** Hero photo: random / latest (cached pool) or from a chosen album. */
 function atelier_heroImage() {
+    static $none = false; // the hero and the login dialog both ask: do not search twice in one request
+    if ($none) {
+        return false;
+    }
     $src = getOption('atelier_hero_source');
     if ($src === 'album') {
         $folder = trim((string) getOption('atelier_hero_album'));
@@ -1105,15 +1109,22 @@ function atelier_heroImage() {
     if ($mode === 'random') {
         shuffle($ids);
     }
+    if (!npg_loggedin()) {
+        $ids = array_slice($ids, 0, 3); // a visitor without access fails on every photo: do not check them all
+    }
     foreach ($ids as $id) {
         $img = atelier_geoImage($id);
         if ($img) {
             return $img;
         }
     }
-    // nothing usable in the cached list: forget it, the next page view builds a new one
-    unset($cache[$mode]);
-    setOption('atelier_hero_pool', serialize($cache));
+    // nothing usable in the cached list: a logged-in user forgets it (the next page view builds a new one),
+    // a visitor without access to any photo keeps it for the others
+    if (npg_loggedin()) {
+        unset($cache[$mode]);
+        setOption('atelier_hero_pool', serialize($cache));
+    }
+    $none = true;
     return false;
 }
 
