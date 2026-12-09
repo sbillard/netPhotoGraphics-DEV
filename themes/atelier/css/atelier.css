@@ -233,7 +233,7 @@ a.chip:hover, button.chip:hover { border-color: var(--accent); color: var(--acce
 /* the core form: password only, no extras */
 #loginform { width: auto !important; max-width: 420px; padding: 0 !important; margin: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
 #loginform-content { padding: 0 !important; }
-#loginform .logon_welcome, #loginform .logon_link, #loginform .logon_form_text, #loginform .icon_center, #loginform legend { display: none !important; }
+#loginform .logon_welcome, #loginform .icon_center, #loginform fieldset#logon_box > legend { display: none !important; }
 #loginform fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
 #loginform input[type="password"], #loginform input[type="text"] { width: 100%; padding: .85rem 1rem; font-size: 1.05rem; }
 #loginform input[type="submit"], #loginform button[type="submit"] { width: 100%; padding: .85rem 1.2rem; font-size: 1rem; }
@@ -399,6 +399,13 @@ details.panel[open] > summary::after { content: "–"; }
 #loginform .button_center .npgButton.submitbutton { float: none !important; display: flex !important; align-items: center; justify-content: center; width: 100% !important; height: auto !important; margin: 0 !important; padding: .9rem 1.2rem !important; border: 1px solid var(--accent) !important; border-radius: var(--radius-sm); background: var(--accent); background-image: none; color: var(--on-accent); font: 600 1rem/1.2 var(--font-sans); }
 #loginform .button_center .npgButton.submitbutton:hover { background: var(--accent-hover); border-color: var(--accent-hover) !important; }
 #loginform .button_center .buttonText { padding: 0 !important; }
+
+/* password reset steps of the core form: labels, hints and the reset link stay visible */
+#loginform fieldset > legend { display: block; width: 100%; padding: 0 0 .35rem; font: 600 .9rem/1.3 var(--font-sans); color: var(--muted); }
+#loginform .logon_form_text { margin: 0 0 1rem; font-size: .92rem; color: var(--muted); }
+#loginform .logon_link { margin: 1.25rem 0 0; font-size: .92rem; }
+#loginform .logon_link a { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+#loginform .npgButton:not(.submitbutton) { margin: .6rem .5rem 0 0; }
 
 /* protected album: blurred cover hint with a lock badge */
 .tile__media { position: relative; }
