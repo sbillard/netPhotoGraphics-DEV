@@ -19,6 +19,7 @@ if ($variant === 'album' && !$zpObject && isset($_current_album) && is_object($_
     $blur = atelier_blurData($_current_album); // the cover of this album, blurred
 }
 $photo = ($blur === '' && !$zpObject) ? atelier_heroImage() : false;
+$plain = ($blur === '' && !$photo); // no images to show (e.g. the gallery is locked for visitors): dark panel with a symbol
 $hint = isset($hint) ? $hint : '';
 if ($variant === 'album') {
     $heading = gettext('Album is password protected');
@@ -63,8 +64,8 @@ if ($linkUrl === '' && extensionEnabled('contact_form')) {
 }
 ?>
 <div class="login-split login-split--<?php echo $variant; ?>"<?php echo $variant === 'album' ? ' data-button="' . html_encode($button) . '"' : ''; ?>>
-    <div class="login-split__photo<?php echo $zpObject ? ' login-split__photo--plain' : ''; ?>" aria-hidden="true">
-        <?php if ($zpObject) { echo atelier_icon('lock', 72); } ?>
+    <div class="login-split__photo<?php echo $plain ? ' login-split__photo--plain' : ''; ?>" aria-hidden="true">
+        <?php if ($plain) { echo atelier_icon(($variant === 'album') ? 'lock' : 'user', 72); } ?>
         <?php if ($blur !== '') { ?>
             <img class="is-blurred" style="--blur:<?php echo atelier_blurLevel()[1] * 2; ?>px" src="<?php echo html_encode($blur); ?>" alt="">
         <?php } elseif ($photo) { ?>
