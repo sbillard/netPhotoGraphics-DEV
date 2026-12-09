@@ -125,7 +125,7 @@ class ThemeOptions {
                 'desc' => gettext('Albums with a password show a blurred version of their cover image with a lock instead of the plain lock picture. Only a tiny 24 px image is sent to visitors (a few colour blocks, no detail). Needs the nPG option "lock image for protected albums" to be on.')),
             gettext('Blur strength') => array('order' => 1.59, 'key' => 'atelier_blur_amount', 'type' => OPTION_TYPE_SELECTOR,
                 'selections' => array(gettext('Light blur (a hint of the image)') => 'light', gettext('Medium blur') => 'medium', gettext('Strong blur (colours only)') => 'strong'),
-                'desc' => gettext('The lighter the blur, the more of the cover photo can be recognised. Keep it strong for private client albums.')),
+                'desc' => gettext('The lighter the blur, the more of the cover image can be recognised. Keep it strong for private client albums.')),
             gettext('Albums on the home page') => array('order' => 1.6, 'key' => 'atelier_home_albums', 'type' => OPTION_TYPE_TEXTBOX,
                 'desc' => gettext('Up to 4 album folders separated by commas. Empty = the first albums of the gallery.')),
             gettext('"About me" page') => array('order' => 1.7, 'key' => 'atelier_about_page', 'type' => OPTION_TYPE_TEXTBOX,
