@@ -164,7 +164,7 @@ class ThemeOptions {
             gettext('Similar images') => array('order' => 13, 'key' => 'atelier_similar', 'type' => OPTION_TYPE_CHECKBOX,
                 'desc' => gettext('Show similar images (shared tags, otherwise the same album) below the image.')),
             gettext('"Read the story" link on all cards') => array('order' => 13.5, 'key' => 'atelier_story_more', 'type' => OPTION_TYPE_CHECKBOX,
-                'desc' => gettext('In the news list the small cards get the "Read the story" link too (the large first card always has it). Useful for a blog with longer articles.')),
+                'desc' => gettext('The small cards get the "Read the story" link too, in the news list and on the home page (the large first card always has it). Useful for a blog with longer articles.')),
             gettext('Use custom menu') => array('order' => 14, 'key' => 'zpB_custom_menu', 'type' => OPTION_TYPE_CHECKBOX,
                 'desc' => gettext('Use the "menu_manager" menu named "atelier" instead of the standard menu.')),
             gettext('Footer statistics') => array('order' => 15, 'key' => 'zpB_show_stats', 'type' => OPTION_TYPE_CHECKBOX,
