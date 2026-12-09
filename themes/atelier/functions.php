@@ -765,8 +765,9 @@ function atelier_readingTime($html) {
  * One blog card.
  * @param object $obj article
  * @param string $size 'large' | 'small'
+ * @param bool $more show the "Read the story" link on the small card too
  */
-function atelier_printStoryCard($obj, $size = 'small') {
+function atelier_printStoryCard($obj, $size = 'small', $more = false) {
     $content = $obj->getContent();
     $img = atelier_firstImage($content);
     $cats = array();
@@ -792,7 +793,7 @@ function atelier_printStoryCard($obj, $size = 'small') {
             </p>
             <h3 class="story__title"><a href="<?php echo html_encode($obj->getLink()); ?>"><?php echo html_encode($obj->getTitle()); ?></a></h3>
             <p class="story__excerpt"><?php echo html_encode(atelier_excerpt($content, $isLarge ? 260 : 120)); ?></p>
-            <?php if ($isLarge) { ?>
+            <?php if ($isLarge || $more) { ?>
                 <a class="story__more" href="<?php echo html_encode($obj->getLink()); ?>"><?php echo gettext('Read the story'); ?> →</a>
             <?php } ?>
         </div>
