@@ -1,11 +1,11 @@
 <?php
 /*
- * Login / password screen in two halves: photo on the left, form on the right.
+ * Login / password screen in two halves: image on the left, form on the right.
  * $_atelier_login_variant: 'login' (client area / user login) or 'album' (password protected album or page)
  */
 $variant = isset($_atelier_login_variant) ? $_atelier_login_variant : 'login';
 $blur = '';
-// a protected Zenpage page / article / category (no album): no photo of the gallery, just the title and a lock
+// a protected Zenpage page / article / category (no album): no image of the gallery, just the title and a lock
 $zpObject = false;
 if ($variant === 'album') { // Zenpage objects exist only on a Zenpage request, never on an album one
     foreach (array('_CMS_current_page', '_CMS_current_article', '_CMS_current_category') as $zpVar) {
