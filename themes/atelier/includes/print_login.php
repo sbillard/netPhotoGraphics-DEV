@@ -47,6 +47,11 @@ if ($variant === 'album') {
     if ($text === '') {
         $text = gettext('Enter your user name and password.');
     }
+    // a step of the password reset (link of the core form): its own heading, the form itself explains the step
+    if (isset($_REQUEST['logon_step']) && in_array($_REQUEST['logon_step'], array('challenge', 'captcha'), true)) {
+        $heading = gettext('Request password reset');
+        $text = '';
+    }
 }
 $linkText = trim((string) getOption('atelier_login_link_text'));
 if ($linkText === '') {
