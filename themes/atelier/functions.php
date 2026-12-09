@@ -907,7 +907,7 @@ function atelier_printHomeStories() {
             atelier_printStoryCard($first, 'large');
             ?>
             <div class="story-grid__side">
-                <?php foreach ($items as $obj) { atelier_printStoryCard($obj, 'small'); } ?>
+                <?php $more = atelier_option('atelier_story_more', false); foreach ($items as $obj) { atelier_printStoryCard($obj, 'small', $more); } ?>
             </div>
         </div>
     </section>
