@@ -266,7 +266,7 @@ function zpB_getLink($content) {
 }
 
 /* ------------------------------------------------------------------
- * Photo map page (photomap.php): server side helpers.
+ * Image map page (photomap.php): server side helpers.
  * The map never receives all points at once. The browser asks for the
  * visible area only and the server answers with grid clusters (zoomed
  * out) or single points (zoomed in).
@@ -389,7 +389,7 @@ function atelier_geoEndpoint() {
     $cap = 300;
     $n_in = (int) ((query_single_row('SELECT COUNT(*) AS n FROM ' . $src . $box)['n']) ?? 0);
     $out = array('total' => $n_in, 'pts' => array());
-    // one code path: grid clusters; with few photos in view the grid is ~1 m, so every photo is its own point
+    // one code path: grid clusters; with few images in view the grid is ~1 m, so every photo is its own point
     $cell = ($n_in <= $cap) ? 0.00001 : 60 * 360 / (256 * pow(2, $z));
     $rows = query_full_array('SELECT COUNT(*) AS c, AVG(la) AS avla, AVG(lo) AS avlo, MIN(la) AS mila, MAX(la) AS mala, MIN(lo) AS milo, MAX(lo) AS malo FROM ' . $src . $box .
             ' GROUP BY FLOOR(la / ' . $cell . '), FLOOR(lo / ' . $cell . ') LIMIT 2000');
@@ -430,7 +430,7 @@ function atelier_mapPageEnabled() {
 }
 
 /* ------------------------------------------------------------------
- * Photos on the home page (random or latest). The candidate list is
+ * Images on the home page (random or latest). The candidate list is
  * built by one cheap query and cached, so the home page never runs a
  * slow "random image" search and the same few thumbnails are reused.
  * ------------------------------------------------------------------ */
@@ -510,7 +510,7 @@ function atelier_printHomeStats() {
 
 
 /*
- * Lazy loading of thumbnails: a page with many photos asks the server only for the thumbnails
+ * Lazy loading of thumbnails: a page with many images asks the server only for the thumbnails
  * that are (nearly) visible instead of all of them at once. Fewer simultaneous requests, so a
  * hosting rate limit (429 Too Many Requests) is not triggered by opening a big album.
  */
@@ -739,7 +739,7 @@ function atelier_firstImage($html) {
     return array(html_entity_decode($src, ENT_QUOTES, 'UTF-8'), $alt);
 }
 
-/** Text without the first image (the small photo of a reference is shown separately). */
+/** Text without the first image (the small image of a reference is shown separately). */
 function atelier_withoutFirstImage($html) {
     $html = preg_replace('~<img\b[^>]*>~i', '', (string) $html, 1);
     return preg_replace('~<(p|a|div)[^>]*>\s*(&nbsp;|\s)*</\1>~i', '', $html);
@@ -812,13 +812,13 @@ function atelier_isRefCategory() {
     return $t !== '' && is_object($_CMS_current_category) && $_CMS_current_category->getTitlelink() === $t;
 }
 
-/** One reference card: small photo (first image of the text), names (title), quote (text). */
+/** One reference card: small image (first one of the text), names (title), quote (text). */
 function atelier_printRefCard($obj) {
     $content = $obj->getContent();
     $img = atelier_firstImage($content);
     $quote = $img ? atelier_withoutFirstImage($content) : $content;
     if (!$img) {
-        // the photo can also be placed in the "extra content" of the article
+        // the image can also be placed in the "extra content" of the article
         $img = atelier_firstImage($obj->getExtraContent());
     }
     ?>
@@ -1056,7 +1056,7 @@ function atelier_printHomePortfolio() {
     <?php
 }
 
-/** Hero photo: random / latest (cached pool) or from a chosen album. */
+/** Hero image: random / latest (cached pool) or from a chosen album. */
 function atelier_heroImage() {
     static $none = false; // the hero and the login dialog both ask: do not search twice in one request
     if ($none) {
@@ -1084,7 +1084,7 @@ function atelier_heroImage() {
     }
     if (!isset($cache[$mode]) || $cache[$mode]['t'] < time() - $ttl || empty($cache[$mode]['ids'])) {
         $order = ($mode === 'random') ? 'RAND()' : 'i.`id` DESC';
-        // from the best candidates (big landscape photos) to anything visible: sizes may be missing in the database
+        // from the best candidates (big landscape images) to anything visible: sizes may be missing in the database
         $tiers = array(
             ' AND a.`show` = 1 AND i.`width` >= i.`height` * 1.3 AND i.`width` >= 1600',
             ' AND a.`show` = 1 AND i.`width` > i.`height`',
@@ -1110,7 +1110,7 @@ function atelier_heroImage() {
         shuffle($ids);
     }
     if (!npg_loggedin()) {
-        $ids = array_slice($ids, 0, 3); // a visitor without access fails on every photo: do not check them all
+        $ids = array_slice($ids, 0, 3); // a visitor without access fails on every image: do not check them all
     }
     foreach ($ids as $id) {
         $img = atelier_geoImage($id);
@@ -1119,7 +1119,7 @@ function atelier_heroImage() {
         }
     }
     // nothing usable in the cached list: a logged-in user forgets it (the next page view builds a new one),
-    // a visitor without access to any photo keeps it for the others
+    // a visitor without access to any image keeps it for the others
     if (npg_loggedin()) {
         unset($cache[$mode]);
         setOption('atelier_hero_pool', serialize($cache));
@@ -1129,7 +1129,7 @@ function atelier_heroImage() {
 }
 
 /**
- * Photos similar to the current one: shared tags (tags of a few hundred photos at most, so a generic
+ * Images similar to the current one: shared tags (tags of a few hundred photos at most, so a generic
  * tag does not match half of the gallery), topped up with neighbours from the same album.
  */
 function atelier_similarImages($limit = 8) {
@@ -1192,7 +1192,7 @@ function atelier_printSimilar() {
     <?php
 }
 
-/** Map of the current photo (own small Leaflet map, initialised in atelier.js). */
+/** Map of the current image (own small Leaflet map, initialised in atelier.js). */
 function atelier_printImageMap() {
     global $_current_image;
     if (!is_object($_current_image) || !atelier_option('zpB_show_map', true)) {
@@ -1209,7 +1209,7 @@ function atelier_printImageMap() {
     return true;
 }
 
-/** Share / social meta (Open Graph + Twitter card) for blog posts, pages, albums and photos. */
+/** Share / social meta (Open Graph + Twitter card) for blog posts, pages, albums and images. */
 function atelier_printOpenGraph() {
     global $_gallery_page, $_current_image, $_current_album, $_CMS_current_article, $_CMS_current_page;
     $title = $desc = $image = '';
