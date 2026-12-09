@@ -1048,7 +1048,7 @@ function atelier_printHomePortfolio() {
                         <?php } ?>
                     </span>
                     <span class="tile__title"><?php echo html_encode($a->getTitle()); ?></span>
-                    <span class="tile__count"><?php printf(ngettext('%u image', '%u images', $a->getNumImages()), $a->getNumImages()); ?></span>
+                    <?php $numImages = $a->getNumImages(); if ($numImages > 0) { ?><span class="tile__count"><?php printf(ngettext('%u image', '%u images', $numImages), $numImages); ?></span><?php } ?>
                 </a>
             <?php } ?>
         </div>
