@@ -93,7 +93,8 @@ if (file_exists(SERVERPATH . '/zp-core')) {
 $dirs = safe_glob(CORE_SERVERPATH . 'js/*', GLOB_ONLYDIR);
 if (in_array(CORE_SERVERPATH . 'js/jqueryui', $dirs)) {
 	// fix cammelcase
-	rename(CORE_SERVERPATH . 'js/jqueryui', CORE_SERVERPATH . 'js/jQueryui');
+	rename(CORE_SERVERPATH . 'js/jqueryui', CORE_SERVERPATH . 'js/jXueryui');
+	rename(CORE_SERVERPATH . 'js/jXueryui', CORE_SERVERPATH . 'js/jQueryui');
 }
 
 session_cache_limiter('nocache');
