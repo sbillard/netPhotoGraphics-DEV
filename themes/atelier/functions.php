@@ -389,7 +389,7 @@ function atelier_geoEndpoint() {
     $cap = 300;
     $n_in = (int) ((query_single_row('SELECT COUNT(*) AS n FROM ' . $src . $box)['n']) ?? 0);
     $out = array('total' => $n_in, 'pts' => array());
-    // one code path: grid clusters; with few images in view the grid is ~1 m, so every photo is its own point
+    // one code path: grid clusters; with few images in view the grid is ~1 m, so every image is its own point
     $cell = ($n_in <= $cap) ? 0.00001 : 60 * 360 / (256 * pow(2, $z));
     $rows = query_full_array('SELECT COUNT(*) AS c, AVG(la) AS avla, AVG(lo) AS avlo, MIN(la) AS mila, MAX(la) AS mala, MIN(lo) AS milo, MAX(lo) AS malo FROM ' . $src . $box .
             ' GROUP BY FLOOR(la / ' . $cell . '), FLOOR(lo / ' . $cell . ') LIMIT 2000');
