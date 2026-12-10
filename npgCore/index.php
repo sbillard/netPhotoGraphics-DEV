@@ -180,7 +180,7 @@ if (TEST_RELEASE) {
 	$first = $last = array_shift($_Script_processing_timer);
 
 	foreach ($_Script_processing_timer as $step => $cur) {
-		printf('<!-- ' . gettext('Script processing %1$s:%2$.6f seconds') . " -->\n", $step, $cur - $last);
+		printf('<!-- ' . gettext('Script processing %1$s: %2$.6f seconds') . " -->\n", $step, $cur - $last);
 		$last = $cur;
 	}
 	if (count($_Script_processing_timer) > 1) {
