@@ -118,7 +118,6 @@ themes/atelier/includes/print_googlemap.php
 themes/atelier/includes/print_image_thumb.php
 themes/atelier/includes/print_login.php
 themes/atelier/includes/print_map.php
-themes/atelier/includes/print_news.php
 themes/atelier/includes/print_osm.php
 themes/atelier/includes/print_pagination.php
 themes/atelier/js
@@ -2350,4 +2349,4 @@ plugins/zenphotoCompatibilityPack.php
 %core%/setup/setup_set-mod_rewrite.php:*
 %core%/setup/setup_themeOptions.php:*
 %core%/setup/setupComplete.php:*
-2352
+2351
