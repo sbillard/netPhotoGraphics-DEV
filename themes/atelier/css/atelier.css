@@ -130,7 +130,7 @@ a.chip:hover, button.chip:hover { border-color: var(--accent); color: var(--acce
 @media (max-width: 900px) { .masonry { column-count: 2; } }
 @media (max-width: 440px) { .masonry { column-count: 1; } }
 
-/* ---------- photo page ---------- */
+/* ---------- image page ---------- */
 .photo-layout { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
 @media (min-width: 1000px) { .photo-layout { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } .photo-layout__side { position: sticky; top: 88px; max-height: calc(100vh - 104px); overflow-y: auto; padding-right: .25rem; } }
 .photo-stage { display: flex; justify-content: center; }
