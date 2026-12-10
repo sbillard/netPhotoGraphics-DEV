@@ -165,13 +165,13 @@ class debug {
 								gettext('No migration') => 3
 						),
 						'deprecated' => true,
-						'desc' => sprintf(gettext('Adds the <a href="https://jquery.com/upgrade-guide/">jQuery v%1$s migration</a> tool to theme pages. (If <em>No migration</em> is selected jQuery v1.12.4 and jQuery migration v1.4.1 will be loaded instead of jQuery v%2$s'), JQUERY_MIGRATE_VERSION, JQUERY_VERSION)),
+						'desc' => sprintf(gettext('Adds the <a href="https://jquery.com/upgrade-guide/">jQuery v%1$s migration</a> tool to theme pages. (If <em>No migration</em> is selected jQuery v1.12.4 and jQuery migration v1.4.1 will be loaded instead of jQuery v%2$s.)'), JQUERY_MIGRATE_VERSION, JQUERY_VERSION)),
 				'note' => array('key' => '', 'type' => OPTION_TYPE_NOTE,
 						'desc' => '<p class="warningbox">' . gettext('Note: The following options are enabled only when the release is marked in <em>debug</em> mode.') . '</p>'),
 				'' => array('key' => 'debug_marks', 'type' => OPTION_TYPE_CHECKBOX_ARRAYLIST,
 						'checkboxes' => $list,
-						'desc' => gettext('<em>Testing mode</em> adds unique ids to the urls of javaScript and CSS files to bypass the cache expires settings.') . '<br/>' .
-						gettext('If <em>disable auto protect scripts</em> is checked <em>Setup</em> will not protect its scrpts after an install.') . '<br/>' .
+						'desc' => gettext('<em>Testing mode</em> adds unique ids to the URLs of JavaScript and CSS files to bypass the cache expires settings.') . '<br/>' .
+						gettext('If <em>disable auto protect scripts</em> is checked <em>Setup</em> will not protect its scripts after an install.') . '<br/>' .
 						gettext('<em>show plugin load times</em> lists load times for individual plugins in the <code>Script processing</code> HTML comments at the end of the page.')
 				)
 		);
