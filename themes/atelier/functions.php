@@ -1129,7 +1129,7 @@ function atelier_heroImage() {
 }
 
 /**
- * Images similar to the current one: shared tags (tags of a few hundred photos at most, so a generic
+ * Images similar to the current one: shared tags (tags of a few hundred images at most, so a generic
  * tag does not match half of the gallery), topped up with neighbours from the same album.
  */
 function atelier_similarImages($limit = 8) {
