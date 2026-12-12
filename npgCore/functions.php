@@ -3128,13 +3128,13 @@ class npgFunctions {
 			if (empty($result)) {
 				$result = $failMessage;
 			}
-			$result .= gettext('Mail messagaes must have a subject. ');
+			$result .= gettext('Mail messages must have a subject. ');
 		}
 		if (empty($message)) {
 			if (empty($result)) {
 				$result = $failMessage;
 			}
-			$result .= gettext('Mail messagaes must have a body. ');
+			$result .= gettext('Mail messages must have a body. ');
 		}
 		if ($replyTo) {
 			if (!npgFunctions::isValidEmail($m = reset($replyTo))) {

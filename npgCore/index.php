@@ -184,7 +184,7 @@ if (TEST_RELEASE) {
 		$last = $cur;
 	}
 	if (count($_Script_processing_timer) > 1) {
-		printf('<!-- ' . gettext('Script processing total:%1$.6f seconds') . " -->\n", $last - $first);
+		printf('<!-- ' . gettext('Script processing total: %1$.6f seconds') . " -->\n", $last - $first);
 	}
 }
 $_HTML_cache->endHTMLCache();
