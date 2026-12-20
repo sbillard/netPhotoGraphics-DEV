@@ -6778,6 +6778,7 @@ function fetchGithubLatest($owner, $repro, $option, $required = true) {
 		$fullRepoData = $api->decode($fullRepoResponse);
 		$assets = $fullRepoData->assets;
 		if (empty($assets)) {
+			purgeOption($option);
 			if ($required) {
 				throw new Exception(gettext('GitHub reported no assets.'));
 			}
