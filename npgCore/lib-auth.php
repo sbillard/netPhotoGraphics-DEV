@@ -1574,7 +1574,7 @@ class _Authority {
 						$list .= '<option value="' . $c . '">' . $handler . "</option>\n";
 					}
 					$list .= '</select>';
-					$legend = sprintf(gettext('Logon using:%s'), $list);
+					$legend = sprintf(gettext('Logon using: %s'), $list);
 					?>
 								function changeHandler(handler) {
 									handler.push('user=' + $('#user').val());
