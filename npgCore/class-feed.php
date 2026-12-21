@@ -502,7 +502,7 @@ class feed {
 			return $items;
 		}
 		if (DEBUG_FEED) {
-			debugLogBacktrace(gettext('Bad ' . $this->feed . ' feed:' . $this->feedtype . (isset($type) ? '»' . $type : '')), E_USER_WARNING);
+			debugLogBacktrace(sprintf(gettext('Bad %1$s feed: %2$s'), $this->feed, $this->feedtype . (isset($type) ? '»' . $type : '')), E_USER_WARNING);
 		}
 		return NULL;
 	}
