@@ -2709,7 +2709,7 @@ function applyMacros($text) {
 							}
 						}
 						if (is_null($data)) {
-							$data = '<span class="error">' . sprintf(gettext('<em>[%1$s]</em> retuned no data'), trim($macro_instance, '[]')) . '</span>';
+							$data = '<span class="error">' . sprintf(gettext('<em>[%1$s]</em> returned no data'), trim($macro_instance, '[]')) . '</span>';
 						} else {
 							$data = "\n<!--Begin " . $macroname . "-->\n" . $data . "\n<!--End " . $macroname . "-->\n";
 						}
@@ -2736,7 +2736,7 @@ function applyMacros($text) {
 						}
 						eval($expression);
 						if (!isset($data) || is_null($data)) {
-							$data = '<span class="error">' . sprintf(gettext('<em>[%1$s]</em> retuned no data'), trim($macro_instance, '[]')) . '</span>';
+							$data = '<span class="error">' . sprintf(gettext('<em>[%1$s]</em> returned no data'), trim($macro_instance, '[]')) . '</span>';
 						} else {
 							$data = "\n<!--Begin " . $macroname . "-->\n" . $data . "\n<!--End " . $macroname . "-->\n";
 						}
@@ -3177,7 +3177,7 @@ class npgFunctions {
 					if (empty($result)) {
 						$result = $failMessage;
 					}
-					$result = ' ' . sprintf(gettext('Invalid “cc” mail address %s. '), '"' . $email . '"');
+					$result .= ' ' . sprintf(gettext('Invalid “cc” mail address %s. '), '"' . $email . '"');
 				}
 			}
 		}
@@ -3190,7 +3190,7 @@ class npgFunctions {
 					if (empty($result)) {
 						$result = $failMessage;
 					}
-					$result = ' ' . sprintf(gettext('Invalid “bcc” mail address %s. '), '"' . $email . '"');
+					$result .= ' ' . sprintf(gettext('Invalid “bcc” mail address %s. '), '"' . $email . '"');
 				}
 			}
 		}
