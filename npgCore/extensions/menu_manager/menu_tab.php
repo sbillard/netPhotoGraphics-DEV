@@ -38,7 +38,7 @@ if (isset($_GET['delete'])) {
 	$sql = 'SELECT `id`, `menuset`, `sort_order` FROM ' . prefix('menu') . ' WHERE `id`=' . sanitize_numeric($_GET['id']);
 	$result = query_single_row($sql);
 	if (empty($result)) {
-		$reports[] = "<p class='errorbox' >" . gettext('Menu item deleted failed') . "</p>";
+		$reports[] = "<p class='errorbox' >" . gettext('Menu item deletion failed') . "</p>";
 	} else {
 		$menuset = $result['menuset'];
 		$sql = 'DELETE FROM ' . prefix('menu') . ' WHERE `id`=' . $result['id'];
@@ -193,7 +193,7 @@ printSortableHead();
 						<?php echo gettext("Place the menu on your theme pages by calling printCustomMenu()."); ?>
 					</p>
 					<p class="notebox">
-						<?php echo gettext("<strong>IMPORTANT:</strong> This menu’s order is completely independent from any order of albums or pages set on the other admin pages. Use with customized themes that do not wish the standard display structure. Functions such as the breadcrumb functions and the next_album() loop will NOT reflect of this menu’s structure!"); ?>
+						<?php echo gettext("<strong>IMPORTANT:</strong> This menu’s order is completely independent from any order of albums or pages set on the other admin pages. Use with customized themes that do not wish the standard display structure. Functions such as the breadcrumb functions and the next_album() loop will NOT reflect this menu’s structure!"); ?>
 					</p>
 					<?php
 					foreach ($reports as $report) {
