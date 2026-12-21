@@ -44,7 +44,7 @@ if ($icon == 2) {
 } else {
 	$name = $extension;
 }
-setupLog(sprintf(gettext('Plugin:%s setup started'), $name), $fullLog);
+setupLog(sprintf(gettext('Plugin: %s setup started'), $name), $fullLog);
 
 $__script = 'Plugin:' . $extension;
 $path = getPlugin($extension . '.php');
@@ -70,10 +70,10 @@ if ($plugin_is_filter & THEME_PLUGIN) {
 }
 if (extensionEnabled($extension)) {
 	//	update the enabled priority
-	setupLog(sprintf(gettext('Plugin:%s (%2$s) enabled'), $name, $priority), $fullLog);
+	setupLog(sprintf(gettext('Plugin: %s (%2$s) enabled'), $name, $priority), $fullLog);
 	enableExtension($extension, $plugin_is_filter);
 } else {
-	setupLog(sprintf(gettext('Plugin:%s (%2$s) is disabled '), $name, $priority), $fullLog);
+	setupLog(sprintf(gettext('Plugin: %s (%2$s) is disabled '), $name, $priority), $fullLog);
 }
 
 $_conf_vars['special_pages'] = array(); //	we want to look only at ones set by this plugin
@@ -83,7 +83,7 @@ ob_start(); //	Just in case the plugin emits output
 require_once($path); //	If it faults the shutdown function will disable it
 if (isset($plugin_disable) && $plugin_disable) {
 	enableExtension($extension, 0);
-	setupLog(sprintf(gettext('Plugin:%s disabled by <code>$plugin_disable</code>'), $name), $fullLog);
+	setupLog(sprintf(gettext('Plugin: %s disabled by <code>$plugin_disable</code>'), $name), $fullLog);
 }
 foreach ($_conf_vars['special_pages'] as $definition) {
 	if (isset($definition['option'])) {
@@ -95,7 +95,7 @@ if ($str = isolate('$option_interface', $p)) {
 	eval($str);
 	if (isset($option_interface) && $option_interface) {
 		//	prime the default options
-		setupLog(sprintf(gettext('Plugin:%1$s option interface instantiated (%2$s)'), $name, $option_interface), $fullLog);
+		setupLog(sprintf(gettext('Plugin: %1$s option interface instantiated (%2$s)'), $name, $option_interface), $fullLog);
 		$option_interface = new $option_interface;
 		if (method_exists($option_interface, 'getOptionsSupported')) {
 			$options = $option_interface->getOptionsSupported();
@@ -112,7 +112,7 @@ if ($str = isolate('$option_interface', $p)) {
 
 $last = microtime(true);
 /* and record that we finished */
-setupLog(sprintf(gettext('Plugin:%1$s setup completed in %2$.4f seconds'), $name, $last - $startPO), $fullLog);
+setupLog(sprintf(gettext('Plugin: %1$s setup completed in %2$.4f seconds'), $name, $last - $startPO), $fullLog);
 
 if (isset($_GET['curl'])) {
 	echo $icon + 1;
