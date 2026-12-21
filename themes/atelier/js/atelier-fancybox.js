@@ -1,7 +1,7 @@
 jQuery(function ($) {
     $().fancybox({
         selector: '[data-fancybox="images"], [data-fancybox="single"]',
-        loop: true,
+        loop: false,
         preventCaptionOverlap: false,
         margin: [20, 0],
         buttons: ['thumbs', 'slideShow', 'close'],
