@@ -175,7 +175,7 @@ if (class_exists('CMS')) {
 						case 'menulabel':
 							$('#albumselector,#pageselector,#categoryselector,#custompageselector,#link_row').hide();
 							$('#selector').html('<?php echo js_encode(gettext("Label")); ?>');
-							$('#description').html('<?php echo js_encode(gettext("Creates a <em>label</em> to use in menu structures).")); ?>');
+							$('#description').html('<?php echo js_encode(gettext("Creates a <em>label</em> to use in menu structures.")); ?>');
 							$('#titleinput').show();
 							break;
 						case 'menufunction':
@@ -276,7 +276,7 @@ if (is_array($result)) {
 						$add = '&amp;add';
 						?>
 						<select id="typeselector" name="typeselector" >
-							<option value=""><?php echo gettext("*Select the type of the menus item you wish to add*"); ?></option>
+							<option value=""><?php echo gettext("*Select the type of the menu item you wish to add*"); ?></option>
 							<option value="all_items"><?php echo gettext("All menu items"); ?></option>
 							<option value="siteindex"><?php echo gettext("Site index"); ?></option>
 							<option value="albumindex"><?php echo gettext("Album index"); ?></option>
