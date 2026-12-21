@@ -292,7 +292,7 @@ npgFilters::apply('admin_note', 'plugins', '');
 					if (isset($details['plugin_description'])) {
 						if (false === eval($details['plugin_description'])) {
 							$parserr = $parserr | 1;
-							$plugin_description = gettext('<strong>Error parsing <em>plugin_description</em> string!</strong>.');
+							$plugin_description = gettext('<strong>Error parsing <em>plugin_description</em> string!</strong>');
 						}
 					} else {
 						$plugin_description = '';
@@ -300,7 +300,7 @@ npgFilters::apply('admin_note', 'plugins', '');
 					if (isset($details['plugin_notice'])) {
 						if (false === eval($details['plugin_notice'])) {
 							$parserr = $parserr | 2;
-							$plugin_notice = gettext('<strong>Error parsing <em>plugin_notice</em> string!</strong>.');
+							$plugin_notice = gettext('<strong>Error parsing <em>plugin_notice</em> string!</strong>');
 						}
 					} else {
 						$plugin_notice = '';
@@ -308,7 +308,7 @@ npgFilters::apply('admin_note', 'plugins', '');
 					if (isset($details['plugin_version'])) {
 						if (false === eval($details['plugin_version'])) {
 							$parserr = $parserr | 4;
-							$plugin_version = ' ' . gettext('<strong>Error parsing <em>plugin_version</em> string!</strong>.');
+							$plugin_version = ' ' . gettext('<strong>Error parsing <em>plugin_version</em> string!</strong>');
 						}
 					} else {
 						$plugin_version = '';
@@ -316,7 +316,7 @@ npgFilters::apply('admin_note', 'plugins', '');
 					if (isset($details['plugin_disable'])) {
 						if (false === eval($details['plugin_disable'])) {
 							$parserr = $parserr | 8;
-							$plugin_URL = gettext('<strong>Error parsing <em>plugin_disable</em> string!</strong>.');
+							$plugin_URL = gettext('<strong>Error parsing <em>plugin_disable</em> string!</strong>');
 						} else {
 							if ($plugin_disable) {
 								setOption($opt, 0);
