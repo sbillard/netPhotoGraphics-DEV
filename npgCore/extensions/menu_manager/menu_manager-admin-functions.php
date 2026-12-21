@@ -274,7 +274,7 @@ function printItemStatusDropdown() {
 		}
 		echo "<option $all value='all'>" . gettext("Hidden and visible items") . "</option>\n";
 		echo "<option $visible value='visible'>" . gettext("Visible items") . "</option>\n";
-		echo "<option $hidden value='hidden'>" . gettext("hidden items") . "</option>\n";
+		echo "<option $hidden value='hidden'>" . gettext("Hidden items") . "</option>\n";
 		?>
 	</select>
 	<?php
@@ -682,9 +682,9 @@ function addItem(&$reports) {
 		return $result;
 	} else {
 		if (empty($result['link'])) {
-			$reports[] = "<p class='errorbox fade-message'>" . sprintf(gettext('A <em>%1$s</em> item already exists in <em>%2$s </em>!'), $result['type'], $menuset) . "</p>";
+			$reports[] = "<p class='errorbox fade-message'>" . sprintf(gettext('A <em>%1$s</em> item already exists in <em>%2$s</em>!'), $result['type'], $menuset) . "</p>";
 		} else {
-			$reports[] = "<p class='errorbox fade-message'>" . sprintf(gettext('A <em>%1$s</em> item with the link <em>%2$s</em> already exists in <em>%3$s </em>!'), $result['type'], $result['link'], $menuset) . "</p>";
+			$reports[] = "<p class='errorbox fade-message'>" . sprintf(gettext('A <em>%1$s</em> item with the link <em>%2$s</em> already exists in <em>%3$s</em>!'), $result['type'], $result['link'], $menuset) . "</p>";
 		}
 		return NULL;
 	}
