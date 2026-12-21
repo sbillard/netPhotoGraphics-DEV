@@ -303,7 +303,7 @@ function getOptionContent() {
 									<p>
 										<?php
 										if (FILESYSTEM_CHARSET != LOCAL_CHARSET) {
-											echo '<p>' . gettext("If you are having problems with images whose names contain characters with diacritical marks try changing the <em>image URI</em> setting.");
+											echo '<p>' . gettext("If you are having problems with images whose names contain characters with diacritical marks, try changing the <em>image URI</em> setting.");
 											switch (getOption('UTF8_image_URI_found')) {
 												case'unknown':
 													echo '<p class="notebox">' . gettext('Setup could not determine a setting that allowed images with diacritical marks in the name.'), '</p>';
