@@ -244,14 +244,17 @@ class debug {
 
 	static function tabs($tabs) {
 		if (npg_loggedin(DEBUG_RIGHTS)) {
+			$showPHPinfo = npg_loggedin(ADMIN_RIGHTS) && function_exists('phpinfo');
 			if (!isset($tabs['development'])) {
 				$tabs['development'] = array('text' => gettext("development"),
 						'link' => getAdminLink(PLUGIN_FOLDER . '/debug/admin_tab.php'),
-						'default' => (npg_loggedin(ADMIN_RIGHTS)) ? 'phpinfo' : 'http',
+						'default' => ($showPHPinfo) ? 'phpinfo' : 'http',
 						'rights' => DEBUG_RIGHTS);
 			}
 			if (npg_loggedin(ADMIN_RIGHTS)) {
-				$tabs['development']['subtabs'][gettext("phpinfo")] = PLUGIN_FOLDER . '/debug/admin_tab.php?page=develpment&tab=phpinfo';
+				if ($showPHPinfo) {
+					$tabs['development']['subtabs'][gettext("phpinfo")] = PLUGIN_FOLDER . '/debug/admin_tab.php?page=develpment&tab=phpinfo';
+				}
 				$tabs['development']['subtabs'][gettext("Locales")] = PLUGIN_FOLDER . '/debug/admin_tab.php?page=develpment&tab=locale';
 				$tabs['development']['subtabs'][gettext("Session")] = PLUGIN_FOLDER . '/debug/admin_tab.php?page=develpment&tab=session';
 				$tabs['development']['subtabs'][gettext("SERVER")] = PLUGIN_FOLDER . '/debug/admin_tab.php?page=develpment&tab=server';
