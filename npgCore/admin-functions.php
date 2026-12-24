@@ -6764,7 +6764,7 @@ use Milo\Github\Http;
 function fetchGithubLatest($owner, $repro, $option, $required = true) {
 	global $__githubError;
 	if (version_compare(PHP_VERSION, 8.0, '<')) {
-		$__githubError = sprintf(gettext('Could not determine the %s latest release. '), $repro) . gettext('PHP version 8.0 or higher require.');
+		$__githubError = sprintf(gettext('Could not determine the %s latest release. '), $repro) . gettext('PHP version 8.0 or higher required.');
 		debugLog($__githubError);
 		npgFilters::register('admin_note', 'githubWarn');
 		return;
