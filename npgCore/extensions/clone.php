@@ -30,12 +30,12 @@
 $plugin_is_filter = 5 | ADMIN_PLUGIN;
 $plugin_description = gettext('Allows multiple installations to share a single set of script files.');
 $plugin_disable = (SYMLINK) ?
-				(npgFunctions::hasPrimaryScripts()) ? false : gettext('Only the primary installation may clone offspring installations.') : gettext('Your server does not support symbolic linking.') .
+				(npgFunctions::hasPrimaryScripts()) ? false : gettext('Only the primary installation may clone offspring installations.') : gettext('<code>clone</code> is disabled because your server does not support symbolic linking.') .
 				(function_exists('symlink') ? '' :
-				' <code>symlink()</code> is not defined.'
+				' The PHP function <code>symlink()</code> is not defined.'
 				) .
 				( strpos(ini_get("suhosin.executor.func.blacklist"), 'symlink') === false ? '' :
-				' <code>symlink</code> is <em>blacklisted</em>.'
+				' <code>symlink</code> is blacklisted by <em>suhosin</em>.'
 				);
 
 if ($plugin_disable) {
