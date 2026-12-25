@@ -32,10 +32,10 @@ $plugin_description = gettext('Allows multiple installations to share a single s
 $plugin_disable = (SYMLINK) ?
 				(npgFunctions::hasPrimaryScripts()) ? false : gettext('Only the primary installation may clone offspring installations.') : gettext('<code>clone</code> is disabled because your server does not support symbolic linking.') .
 				(function_exists('symlink') ? '' :
-				' The PHP function <code>symlink()</code> is not defined.'
+				gettext(' The PHP function <code>symlink()</code> is not defined.')
 				) .
 				( strpos(ini_get("suhosin.executor.func.blacklist"), 'symlink') === false ? '' :
-				' <code>symlink</code> is blacklisted by <em>suhosin</em>.'
+				gettext(' <code>symlink</code> is blacklisted by <em>suhosin</em>.')
 				);
 
 if ($plugin_disable) {
