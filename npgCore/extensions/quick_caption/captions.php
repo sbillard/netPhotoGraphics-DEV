@@ -331,11 +331,11 @@ echo '</head>';
 					<?php if ($mode == 'title' && $fnTitle) { ?>
 						<span class="hint" title="<?php echo html_encode(gettext('Change it in Options > Plugins > quick_caption.')); ?>"><?php echo gettext('a title that is only the file name counts as missing'); ?></span>
 					<?php } ?>
-					<span class="hint" title="<?php echo html_encode(gettext('All image of the selected album and its sub-albums that still need the text, including the one shown.')); ?>"><?php printf(gettext('In this selection: %s image to do'), number_format($remaining, 0, ',', "\xC2\xA0")); ?></span>
+					<span class="hint" title="<?php echo html_encode(gettext('All images of the selected album and its sub-albums that still need the text, including the one shown.')); ?>"><?php printf(ngettext('In this selection: %s image to do', 'In this selection: %s images to do', $remaining), number_format($remaining, 0, ',', "\xC2\xA0")); ?></span>
 				</form>
 				<?php if ($saved) { ?><p class="saved">&#10003; <?php echo gettext('Saved.'); ?></p><?php } ?>
 				<?php if (!$next) { ?>
-					<p class="done"><?php echo $remaining ? gettext('No more image after this one. Start from the beginning:') : gettext('Nothing to do - all image in this selection have the text.'); ?>
+					<p class="done"><?php echo $remaining ? gettext('No more images after this one. Start from the beginning:') : gettext('Nothing to do - all images in this selection have the text.'); ?>
 						<?php if ($remaining) { ?><a href="<?php echo html_encode(qcap_url()); ?>"><?php echo gettext('first photo'); ?></a><?php } ?></p>
 					<?php
 				} else {
@@ -366,7 +366,7 @@ echo '</head>';
 							<input type="hidden" name="orig_desc" value="<?php echo html_encode($desc); ?>" />
 							<input type="hidden" name="desc_simple" value="<?php echo $descSimple ? 1 : 0; ?>" />
 							<p class="meta"><strong><?php echo html_encode($next['folder']); ?></strong><?php echo $next['albumtitle'] ? ' &ndash; ' . html_encode(getBare(qcap_text($next['albumtitle']))) : ''; ?><br />
-								<?php echo html_encode($next['filename']); ?> &middot; <?php printf(gettext('%d image to do in this album'), $inAlbum); ?></p>
+								<?php echo html_encode($next['filename']); ?> &middot; <?php printf(ngettext('%d image to do in this album', '%d images to do in this album', $inAlbum), $inAlbum)); ?></p>
 							<label for="cap_title"><?php echo gettext('Title'); ?></label>
 							<input type="text" id="cap_title" name="title" value="<?php echo html_encode($shownTitle); ?>" autocomplete="off" autofocus />
 							<label for="cap_desc"><?php echo gettext('Description'); ?></label>
