@@ -95,7 +95,7 @@ $farExtra = array('km' => "(SELECT ROUND(MIN($dist)) FROM $I AS h WHERE $sameAlb
  */
 $checks = array(
 		'gps_half' => array('image', gettext('GPS: only one coordinate'),
-				gettext('Latitude or longitude is empty or zero while the other one is filled in. Such a image would land in a wrong place (e.g. in Africa) and is not shown by the theme or plugin maps.'),
+				gettext('Latitude or longitude is empty or zero while the other one is filled in. Such an image would land in a wrong place (e.g. in Africa) and is not shown by the theme or plugin maps.'),
 				"($hasLat AND NOT $hasLon) OR ($hasLon AND NOT $hasLat)"),
 		'gps_zero' => array('image', gettext('GPS: coordinates 0, 0'),
 				gettext('Both coordinates are present but zero (the camera had no GPS fix).'),
@@ -104,7 +104,7 @@ $checks = array(
 				gettext('Latitude outside -90 to 90 or longitude outside -180 to 180.'),
 				"$hasLat AND $hasLon AND (ABS($LAT) > 90 OR ABS($LON) > 180)"),
 		'gps_far' => array('image', sprintf(gettext('GPS: no other image of the album within %d km'), $km),
-				gettext('The image is far from all other geotagged images of its album (albums with at least 3 geotagged images). Typical for a wrong coordinate or a image placed in the wrong album.'),
+				gettext('The image is far from all other geotagged images of its album (albums with at least 3 geotagged images). Typical for a wrong coordinate or an image placed in the wrong album.'),
 				$farWhere, $farExtra),
 		'no_date' => array('image', gettext('Photos without a usable date'),
 				gettext('The date is empty, 0000-00-00 or outside the years 1850 - next year. Scanned images often have no date; the date is needed for sorting and the archive.'),
@@ -119,7 +119,7 @@ $checks = array(
 				gettext('The description of the album is empty.'),
 				"(a.`desc` IS NULL OR TRIM(a.`desc`) = '')"),
 		'alb_untitled' => array('album', sprintf(gettext('Albums where at least %d %% of images have no title'), $pct),
-				gettext('A image counts as untitled when its title is empty or the same as its file name. Typical for freshly uploaded scans that still wait for captions.'),
+				gettext('An image counts as untitled when its title is empty or the same as its file name. Typical for freshly uploaded scans that still wait for captions.'),
 				"$totalCnt > 0 AND $untitledCnt * 100 >= " . (int) $pct . " * $totalCnt", array('cnt' => $untitledCnt, 'total' => $totalCnt)),
 		'alb_no_gps' => array('album', gettext('Albums where no image has GPS coordinates'),
 				gettext('The album contains images, but none of them has both coordinates. Sorted by the number of images, so the biggest gaps come first - a good place to add coordinates in bulk.'),
