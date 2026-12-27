@@ -33,7 +33,7 @@ if (isset($_REQUEST['pluginsEnable'])) {
 			break;
 		case 4:
 			setOption('pluginEnabler_currentset ', serialize(array_keys(getEnabledPlugins())));
-			$report = gettext('Current enabled plugins remembered');
+			$report = gettext('Currently enabled plugins remembered');
 			break;
 	}
 
