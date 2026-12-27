@@ -251,9 +251,9 @@ printAdminHeader('overview', 'quality');
 									if ($selected == 'alb_years') {
 										$data = (int) $r['ymin'] . ' - ' . (int) $r['ymax'];
 									} else if ($selected == 'alb_no_gps') {
-										$data = sprintf(gettext('%d images'), (int) $r['total']);
+										$data = sprintf(ngettext('%d image', '%d images', (int) $r['total']), (int) $r['total']);
 									} else if ($selected == 'alb_untitled') {
-										$data = sprintf(gettext('%1$d of %2$d images without a title (%3$d %%)'), (int) $r['cnt'], (int) $r['total'], round(100 * $r['cnt'] / max(1, $r['total'])));
+										$data = sprintf(ngettext('%1$d of %2$d image without a title (%3$d %%)', '%1$d of %2$d images without a title (%3$d %%)', (int) $r['total']), (int) $r['cnt'], (int) $r['total'], round(100 * $r['cnt'] / max(1, $r['total'])));
 									}
 									?>
 									<tr>
