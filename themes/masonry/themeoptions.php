@@ -167,7 +167,7 @@ class ThemeOptions {
 						'type' => OPTION_TYPE_CHECKBOX,
 						'order' => 15,
 						'desc' => gettext('Click to enable colorbox targeting the sized image setting in the top options, instead of the full original image.
-				This is usefull if you upload large images as you can set Colorbox to target a smaller, resized version based on your setting
+				This is useful if you upload large images as you can set Colorbox to target a smaller, resized version based on your setting
 				above.')
 				),
 				gettext('Frontpage Slideshow?') => array(
