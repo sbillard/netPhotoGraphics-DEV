@@ -505,7 +505,7 @@ function setupQuery($sql, $failNotify = true, $log = true, $addl = '') {
 			if ($failNotify) {
 				$updateErrors = true;
 				$error = db_error();
-				setupLog(sprintf($addl . gettext('Query Failed: %1$s ' . NEWLINE . ' Error: %2$s'), $sql, $error), true);
+				setupLog(sprintf($addl . gettext('Query Failed: %1$s') . NEWLINE . ' ' . gettext('Error: %2$s'), $sql, $error), true);
 			}
 		}
 	}
