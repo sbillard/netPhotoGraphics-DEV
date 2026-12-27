@@ -314,7 +314,7 @@ class imageProcessing {
 				$size = $width = false;
 			} else {
 				// There's a problem up there somewhere...
-				self::error('404 Not Found', sprintf(gettext('Unknown error processing %s! Please report to the <a href="' . GITHUB . '/issues">developers</a>'), filesystemToInternal($imgfile)), 'err-imagegeneral.png');
+				self::error('404 Not Found', sprintf(gettext('Unknown error processing %1$s! Please report to the <a href="%2$s/issues">developers</a>'), filesystemToInternal($imgfile), GITHUB), 'err-imagegeneral.png');
 			}
 
 			$sizes = self::propSizes($size, $width, $height, $w, $h, $thumb, $image_use_side, $dim);
