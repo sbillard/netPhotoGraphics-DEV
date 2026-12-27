@@ -134,7 +134,7 @@ class oAuthLogin {
 				$userobj->setGroup($group);
 				$userobj->save();
 			} else {
-				$more = sprintf(gettext('Configuration error,%1$s login group %2$s does not exist.'), $class, $groupname);
+				$more = sprintf(gettext('Configuration error, %1$s login group %2$s does not exist.'), $class, $groupname);
 			}
 			if (!$more && getOption('register_user_notify')) {
 				$_notify = npgFunctions::mail(gettext('netPhotoGraphics Gallery registration'), sprintf(gettext('%1$s (%2$s) has registered for the gallery providing an e-mail address of %3$s.'), $userobj->getName(), $userobj->getUser(), $userobj->getEmail()));
