@@ -172,7 +172,7 @@ foreach ($recentIP as $ip => $data) {
 		}
 		if (isset($data['blocked']) && $data['blocked']) {
 			$invalid = 'color:red;';
-			$legendBlocked = gettext('Address with intervals that are <span style="color:Red;">red</span> have been blocked. ');
+			$legendBlocked = gettext('Addresses with intervals that are <span style="color:Red;">red</span> have been blocked.');
 			$legendClick = '<br />&nbsp;&nbsp;&nbsp;' . gettext('Click on the address for a list of IPs.');
 			$ipDisp = '<a onclick="$.colorbox({
 										close: \'' . gettext("close") . '\',
