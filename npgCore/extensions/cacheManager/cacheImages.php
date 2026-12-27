@@ -312,7 +312,7 @@ if (!CURL_ENABLED) {
 				if ($complete) {
 					printf(ngettext('Finished processing %1$u image (%2$s).', 'Finished processing %1$u images (%2$s).', $count), $count, $partb);
 				} else {
-					printf(ngettext('Interum processing %1$u image (%2$s).', 'Interum processing %1$u images (%2$s).', $count), $count, $partb);
+					printf(ngettext('Interim processing %1$u image (%2$s).', 'Interim processing %1$u images (%2$s).', $count), $count, $partb);
 				}
 				if ($count && $complete) {
 					$button = array('text' => gettext("Refresh"), 'title' => gettext('Refresh the caching of the selected image sizes if some images did not render.'));
