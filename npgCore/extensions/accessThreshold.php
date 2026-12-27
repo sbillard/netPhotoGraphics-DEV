@@ -68,7 +68,7 @@ class accessThreshold {
 		$options = array(
 				gettext('Memory') => array('key' => 'accessThreshold_IP_RETENTION', 'type' => OPTION_TYPE_NUMBER,
 						'order' => 5,
-						'desc' => gettext('The number unique (by masked IP address segments) access attempts to keep.')),
+						'desc' => gettext('The number of unique (by masked IP address segments) access attempts to keep.')),
 				gettext('Sensitivity') => array('key' => 'accessThreshold_SIGNIFICANT', 'type' => OPTION_TYPE_SLIDER,
 						'limits' => array(
 								'min' => accessThreshold_min_SIGNIFICANT,
@@ -81,7 +81,7 @@ class accessThreshold {
 						'desc' => gettext('Attempts will be blocked if the average access interval is less than this number of seconds.')),
 				gettext('Window') => array('key' => 'accessThreshold_IP_ACCESS_WINDOW', 'type' => OPTION_TYPE_NUMBER,
 						'order' => 1,
-						'desc' => gettext('The access interval is reset if the last access is was more than this many seconds ago.')),
+						'desc' => gettext('The access interval is reset if the last access was more than this many seconds ago.')),
 				gettext('Selectivity') => array('key' => 'accessThreshold_SENSITIVITY', 'type' => OPTION_TYPE_SLIDER,
 						'limits' => array(
 								'min' => 1,
@@ -92,9 +92,9 @@ class accessThreshold {
 				gettext('Display') => array('key' => 'accessThreshold_LIMIT', 'type' => OPTION_TYPE_NUMBER,
 						'order' => 6,
 						'desc' => sprintf(gettext('Show %d accesses per page.'), getOption('accessThreshold_LIMIT'))),
-				gettext('Mointor only') => array('key' => 'accessThreshold_Monitor', 'type' => OPTION_TYPE_CHECKBOX,
+				gettext('Monitor only') => array('key' => 'accessThreshold_Monitor', 'type' => OPTION_TYPE_CHECKBOX,
 						'order' => 7,
-						'desc' => sprintf(gettext('It this box is checked, data will be collected but visitors will not be blocked.'), getOption('accessThreshold_LIMIT'))),
+						'desc' => sprintf(gettext('If this box is checked, data will be collected but visitors will not be blocked.'), getOption('accessThreshold_LIMIT'))),
 				gettext('Clear list') => array('key' => 'accessThreshold_CLEAR', 'type' => OPTION_TYPE_CHECKBOX,
 						'order' => 99,
 						'value' => 0,
