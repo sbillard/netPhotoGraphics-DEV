@@ -80,7 +80,7 @@ class ThemeOptions {
 						'key' => 'zpmas_thumbsize',
 						'type' => OPTION_TYPE_CUSTOM,
 						'order' => 2,
-						'desc' => gettext('Toggle large or small thumbnails.  This theme does not allow you to set the thumb sizes above for layout reasons.
+						'desc' => gettext('Toggle large or small thumbnails. This theme does not allow you to set the thumb sizes above for layout reasons.
 				For advanced users, these are set in the functions.php file.')
 				),
 				gettext('Crop Album Thumbs to Landscape Orientation?') => array(
@@ -105,7 +105,7 @@ class ThemeOptions {
 						'key' => 'zpmas_fixsidebar',
 						'type' => OPTION_TYPE_CHECKBOX,
 						'order' => 6,
-						'desc' => gettext('Check to fix the sidebar and make it always visible as user scrolls.  If sidebar is too tall for the users
+						'desc' => gettext('Check to fix the sidebar and make it always visible as user scrolls. If sidebar is too tall for the user\'s
 				viewport, it will revert to static position.')
 				),
 				gettext('Logo Image') => array(
@@ -113,7 +113,7 @@ class ThemeOptions {
 						'type' => OPTION_TYPE_TEXTBOX,
 						'order' => 7,
 						'desc' => gettext('Enter an image file located in the themes image directory, including extension, to use as an image logo. Or leave
-				blank to use a text representation of your Gallery name.  As an example there is a logo.gif image in the images directory with a
+				blank to use a text representation of your Gallery name. As an example there is a logo.gif image in the images directory with a
 				height of 83 (must enter height of image as well!).')
 				),
 				gettext('Logo Height') => array(
@@ -126,13 +126,13 @@ class ThemeOptions {
 						'key' => 'zpmas_finallink',
 						'type' => OPTION_TYPE_CUSTOM,
 						'order' => 9,
-						'desc' => gettext('Choose the option for the final image link on image.php.  You can either link to full image using standard process (with core options), colorbox (if plugin enabled), or no link (default).')
+						'desc' => gettext('Choose the option for the final image link on image.php. You can either link to full image using standard process (with core options), colorbox (if plugin enabled), or no link (default).')
 				),
 				gettext('Disable MetaData Display?') => array(
 						'key' => 'zpmas_disablemeta',
 						'type' => OPTION_TYPE_CHECKBOX,
 						'order' => 10,
-						'desc' => gettext('Check to disable the metadata (EXIF,IPTC) display on the image page.')
+						'desc' => gettext('Check to disable the metadata (EXIF, IPTC) display on the image page.')
 				),
 				gettext('ZenPage Search Results') => array(
 						'key' => 'zpmas_zpsearchcount',
@@ -142,7 +142,7 @@ class ThemeOptions {
 								'max' => 4
 						),
 						'order' => 11,
-						'desc' => gettext('If using Zenpage, enter the number of search results to display for each news and pages.  Default is 2 (4 total
+						'desc' => gettext('If using Zenpage, enter the number of search results to display for each news and pages. Default is 2 (4 total
 				possible).')),
 				gettext('Colorbox Style') => array(
 						'key' => 'zpmas_cbstyle',
