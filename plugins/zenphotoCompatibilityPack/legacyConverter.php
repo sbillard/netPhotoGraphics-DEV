@@ -133,7 +133,7 @@ echo "\n" . '<div id="container">';
 	}
 	?>
 	<div>
-		<?php echo gettext('Note: you should review any the results of this conversion. Look for the <code>/* TODO:.... */</code> in the scripts as these contain suggestions on further improvements.'); ?>
+		<?php echo gettext('Note: you should review the results of this conversion. Look for the <code>/* TODO:.... */</code> in the scripts as these contain suggestions on further improvements.'); ?>
 	</div>
 	<?php
 	$themesP = $themes = $plugins = $pluginsP = $processedV = array();
@@ -180,7 +180,7 @@ echo "\n" . '<div id="container">';
 									if (in_array($theme, $themesP)) {
 										?>
 										<span style="color: orangered">
-											<?php echo gettext(' (already processed' . rtrim($processedV[$theme]) . ')'); ?>
+											<?php echo ' ' . sprintf(gettext('(already processed%s)'), rtrim($processedV[$theme])); ?>
 										</span>
 										<?php
 									}
@@ -211,7 +211,7 @@ echo "\n" . '<div id="container">';
 									if (in_array($plugin, $pluginsP)) {
 										?>
 										<span style="color: orangered">
-											<?php echo gettext(' (already processed' . rtrim($processedV[$plugin]) . ')'); ?>
+											<?php echo ' ' . sprintf(gettext('(already processed%s)'), rtrim($processedV[$plugin])); ?>
 										</span>
 										<?php
 									}
